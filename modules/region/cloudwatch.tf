@@ -6,8 +6,8 @@
 module "cloudwatch_oam_sink" {
   count = var.cloudwatch.oam_sink != null ? 1 : 0
 
-  source  = "tedilabs/observability/aws//modules/cloudwatch-oam-sink"
-  version = "~> 0.3.0"
+  source  = "tedilabs/cloudwatch/aws//modules/oam-sink"
+  version = "~> 0.4.0"
 
   name            = var.cloudwatch.oam_sink.name
   telemetry_types = var.cloudwatch.oam_sink.telemetry_types
