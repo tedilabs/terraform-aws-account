@@ -15,8 +15,7 @@ locals {
 module "cloudwatch_oam_sink" {
   count = var.cloudwatch.oam_sink != null ? 1 : 0
 
-  source  = "tedilabs/cloudwatch/aws//modules/oam-sink"
-  version = "~> 0.4.0"
+  source = "git::https://github.com/tedilabs/terraform-aws-cloudwatch.git//modules/oam-sink?ref=v0.4.0"
 
   region = var.region
   name   = var.cloudwatch.oam_sink.name
