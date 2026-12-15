@@ -9,5 +9,13 @@ updates:
 - package-ecosystem: terraform
   directories:
   - /modules/*
+  - /examples/*
   schedule:
     interval: weekly
+  groups:
+    tedilabs-modules:
+      patterns:
+      - tedilabs/*
+  commit-message:
+    prefix: chore
+    include: scope
