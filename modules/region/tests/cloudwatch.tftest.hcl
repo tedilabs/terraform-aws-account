@@ -42,31 +42,58 @@ run "standalone_sink" {
       output.cloudwdatch.oam_sink.region == var.region &&
       output.cloudwdatch.oam_sink.arn == "arn:aws:oam:ap-northeast-2:111122223333:sink/11111111-1111-1111-1111-111111111111"
     )
-    error_message = "A sink without allowed sources must use the selected region and have no policy."
+    error_message = "A standalone sink must use the selected region and have no policy."
   }
 }
 
-run "organization_sink" {
+run "managed_policy" {
   command = plan
 
   variables {
     cloudwatch = {
       oam_sink = {
-        name                         = "monitoring"
-        telemetry_types              = ["AWS::CloudWatch::Metric"]
-        allowed_source_organizations = ["o-1234567890"]
+        name = "monitoring"
+        managed_policy = {
+          telemetry_types              = ["AWS::CloudWatch::Metric"]
+          allowed_source_organizations = ["o-1234567890"]
+        }
       }
     }
   }
 
   assert {
-    condition = (
-      output.cloudwdatch.oam_sink.arn == "arn:aws:oam:ap-northeast-2:111122223333:sink/22222222-2222-2222-2222-222222222222" &&
-      output.cloudwdatch.oam_sink.telemetry_types == var.cloudwatch.oam_sink.telemetry_types &&
-      output.cloudwdatch.oam_sink.allowed_source_organizations == var.cloudwatch.oam_sink.allowed_source_organizations &&
-      length(output.cloudwdatch.oam_sink.allowed_source_accounts) == 0 &&
-      length(output.cloudwdatch.oam_sink.allowed_source_organization_paths) == 0
-    )
-    error_message = "An allowed organization must enable the policy and preserve the regional sink output."
+    condition     = output.cloudwdatch.oam_sink.arn == "arn:aws:oam:ap-northeast-2:111122223333:sink/22222222-2222-2222-2222-222222222222"
+    error_message = "The sink must use the generated policy."
+  }
+
+  assert {
+    condition     = output.cloudwdatch.oam_sink == module.cloudwatch_oam_sink[0]
+    error_message = "The region must return the OAM sink module outputs unchanged."
+  }
+}
+
+run "custom_policy" {
+  command = plan
+
+  variables {
+    cloudwatch = {
+      oam_sink = {
+        name = "monitoring"
+        policy = jsonencode({
+          Version = "2012-10-17"
+          Statement = [{
+            Effect    = "Deny"
+            Principal = "*"
+            Action    = ["oam:CreateLink", "oam:UpdateLink"]
+            Resource  = "*"
+          }]
+        })
+      }
+    }
+  }
+
+  assert {
+    condition     = output.cloudwdatch.oam_sink.arn == "arn:aws:oam:ap-northeast-2:111122223333:sink/22222222-2222-2222-2222-222222222222"
+    error_message = "The sink must use the custom policy."
   }
 }
