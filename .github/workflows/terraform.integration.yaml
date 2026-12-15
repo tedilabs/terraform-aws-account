@@ -43,5 +43,12 @@ jobs:
       terraform_docs_config_file: .terraform-docs.yml
       terraform_docs_skip_if_missing_markers: true
 
+      test_enabled: true
+      test_directory: tests
+      test_filters: ""
+      test_var_files: ""
+      test_vars: ""
+      test_parallelism: "10"
+
     secrets:
       terraform_token: ${{ secrets.TERRAFORM_TOKEN }}

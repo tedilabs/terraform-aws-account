@@ -1,0 +1,31 @@
+name: Terraform - Docs Autofix
+
+
+on:
+  pull_request:
+    paths:
+    - modules/**
+    - examples/**
+
+
+permissions: {}
+
+
+jobs:
+  docs-autofix:
+    name: Docs Autofix
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    uses: tedilabs/github-actions/.github/workflows/terraform.modules.docs-autofix.yaml@main
+
+    permissions:
+      contents: read
+
+    with:
+      paths_max_depth: "2"
+      terraform_docs_config_file: .terraform-docs.yml
+
+    secrets:
+      github_app_client_id: ${{ secrets.TERRAFORM_DOCS_GITHUB_APP_CLIENT_ID }}
+      github_app_private_key: ${{ secrets.TERRAFORM_DOCS_GITHUB_APP_PRIVATE_KEY }}
