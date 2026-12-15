@@ -26,7 +26,7 @@ output "description" {
 output "cloudwdatch" {
   description = <<EOF
   The region-level configurations of CloudWatch service.
-    `oam_sink` - The CloudWatch OAM sink module outputs, or `null` if no sink is configured.
+    `oam_sink` - A configuration of CloudWatch OAM(Observability Access Manager) sink. Returns `null` if no sink is configured.
   EOF
   value = {
     oam_sink = one(module.cloudwatch_oam_sink[*])

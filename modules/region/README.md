@@ -20,15 +20,6 @@ This module creates following resources.
 - `aws_sesv2_account_suppression_attributes` (optional)
 - `aws_vpc_block_public_access_options` (optional)
 
-## Migrating CloudWatch OAM sink policies
-
-Move `telemetry_types` and all `allowed_source_*` fields under
-`cloudwatch.oam_sink.managed_policy` when upgrading. Terraform ignores these
-fields directly under `oam_sink` and can plan to remove the existing sink policy.
-
-The `cloudwdatch.oam_sink` output now exposes only the [sink module outputs](https://registry.terraform.io/modules/tedilabs/cloudwatch/aws/0.4.0/submodules/oam-sink#outputs).
-Read the sharing settings from your input configuration.
-
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
 
@@ -102,7 +93,7 @@ Read the sharing settings from your input configuration.
 
 | Name | Description |
 | ---- | ----------- |
-| <a name="output_cloudwdatch"></a> [cloudwdatch](#output\_cloudwdatch) | The region-level configurations of CloudWatch service.<br/>    `oam_sink` - The CloudWatch OAM sink module outputs, or `null` if no sink is configured. |
+| <a name="output_cloudwdatch"></a> [cloudwdatch](#output\_cloudwdatch) | The region-level configurations of CloudWatch service.<br/>    `oam_sink` - A configuration of CloudWatch OAM(Observability Access Manager) sink. Returns `null` if no sink is configured. |
 | <a name="output_code"></a> [code](#output\_code) | The short code of the current region. |
 | <a name="output_description"></a> [description](#output\_description) | The description of the current region in this format: `Location (Region name)` |
 | <a name="output_ebs"></a> [ebs](#output\_ebs) | The region-level configurations of EBS service.<br/>    `default_encryption` - The configurations for EBS Default Encryption. |
