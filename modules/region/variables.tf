@@ -8,22 +8,27 @@ variable "region" {
 variable "cloudwatch" {
   description = <<EOF
   (Optional) The configuration of CloudWatch in the current AWS region. `cloudwatch` as defined below.
-    (Optional) `oam_sink` - A configuration of CloudWatch OAM(Observability Access Manager) sink. `oam_sink` as defined below.
+    (Optional) `oam_sink` - The configuration of the CloudWatch Observability Access Manager (OAM) sink. `oam_sink` as defined below.
       (Required) `name` - The name of the CloudWatch OAM sink.
-      (Optional) `telemetry_types` - A set of the telemetry types can be shared with it. Valid values are `AWS::CloudWatch::Metric`, `AWS::Logs::LogGroup`, `AWS::XRay::Trace`, `AWS::ApplicationInsights::Application`, `AWS::InternetMonitor::Monitor`.
-      (Optional) `allowed_source_accounts` - A list of the IDs of AWS accounts that will share data with this monitoring account.
-      (Optional) `allowed_source_organizations` - A list of the organization IDs of AWS accounts that will share data with this monitoring account.
-      (Optional) `allowed_source_organization_paths` - A list of the organization paths of the AWS accounts that will share data with this monitoring account.
-      (Optional) `tags` - A map of tags to add to the resource.
+      (Optional) `policy` - A JSON policy document that defines which source accounts can create or update links to the sink. Cannot be specified with `managed_policy`.
+      (Optional) `managed_policy` - A configuration for generating the CloudWatch OAM sink policy. Cannot be specified with `policy`. At least one source account, organization or organization path is required. `managed_policy` as defined below.
+        (Required) `telemetry_types` - A set of telemetry types that source accounts can share with the monitoring account. At least one telemetry type is required. Valid values are `AWS::CloudWatch::Metric`, `AWS::Logs::LogGroup`, `AWS::XRay::Trace`, `AWS::ApplicationInsights::Application`, `AWS::InternetMonitor::Monitor`, `AWS::ApplicationSignals::Service`, `AWS::ApplicationSignals::ServiceLevelObjective`.
+        (Optional) `allowed_source_accounts` - A list of AWS account IDs allowed to share data with the monitoring account. Defaults to `[]`.
+        (Optional) `allowed_source_organizations` - A list of AWS organization IDs whose member accounts can share data with the monitoring account. Defaults to `[]`.
+        (Optional) `allowed_source_organization_paths` - A list of organization paths of AWS accounts allowed to share data with the monitoring account. Defaults to `[]`.
+      (Optional) `tags` - A map of tags to add to the sink.
   EOF
   type = object({
     oam_sink = optional(object({
-      name                              = string
-      telemetry_types                   = optional(set(string), [])
-      allowed_source_accounts           = optional(list(string), [])
-      allowed_source_organizations      = optional(list(string), [])
-      allowed_source_organization_paths = optional(list(string), [])
-      tags                              = optional(map(string), {})
+      name   = string
+      policy = optional(string)
+      managed_policy = optional(object({
+        telemetry_types                   = set(string)
+        allowed_source_accounts           = optional(list(string), [])
+        allowed_source_organizations      = optional(list(string), [])
+        allowed_source_organization_paths = optional(list(string), [])
+      }))
+      tags = optional(map(string), {})
     }))
   })
   default  = {}
