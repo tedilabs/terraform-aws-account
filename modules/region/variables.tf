@@ -10,7 +10,7 @@ variable "cloudwatch" {
   (Optional) The configuration of CloudWatch in the current AWS region. `cloudwatch` as defined below.
     (Optional) `oam_sink` - A configuration of CloudWatch OAM(Observability Access Manager) sink. `oam_sink` as defined below.
       (Required) `name` - The name of the CloudWatch OAM sink.
-      (Optional) `telemetry_types` - A set of the telemetry types can be shared with it. Valid values are `AWS::CloudWatch::Metric`, `AWS::Logs::LogGroup`, `AWS::XRay::Trace`, `AWS::ApplicationInsights::Application`, `AWS::InternetMonitor::Monitor`.
+      (Optional) `telemetry_types` - The telemetry types that source accounts can share. Specify at least one type when allowing any source account, organization or organization path. Valid values are `AWS::CloudWatch::Metric`, `AWS::Logs::LogGroup`, `AWS::XRay::Trace`, `AWS::ApplicationInsights::Application`, `AWS::InternetMonitor::Monitor`, `AWS::ApplicationSignals::Service`, `AWS::ApplicationSignals::ServiceLevelObjective`.
       (Optional) `allowed_source_accounts` - A list of the IDs of AWS accounts that will share data with this monitoring account.
       (Optional) `allowed_source_organizations` - A list of the organization IDs of AWS accounts that will share data with this monitoring account.
       (Optional) `allowed_source_organization_paths` - A list of the organization paths of the AWS accounts that will share data with this monitoring account.

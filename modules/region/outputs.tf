@@ -29,7 +29,9 @@ output "cloudwdatch" {
     `oam_sink` - A configuration of CloudWatch OAM(Observability Access Manager) sink.
   EOF
   value = {
-    oam_sink = one(module.cloudwatch_oam_sink[*])
+    oam_sink = one([
+      for sink in module.cloudwatch_oam_sink : merge(sink, local.oam_sink_policy)
+    ])
   }
 }
 
