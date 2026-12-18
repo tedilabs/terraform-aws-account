@@ -5,7 +5,7 @@
 # TODO: Move to other module
 module "cloudwatch_oam_sink" {
   source  = "tedilabs/cloudwatch/aws//modules/oam-sink"
-  version = "~> 0.4.0"
+  version = "~> 0.5.0"
 
   count = var.cloudwatch.oam_sink != null ? 1 : 0
 

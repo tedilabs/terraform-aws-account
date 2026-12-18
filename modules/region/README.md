@@ -39,7 +39,7 @@ This module creates following resources.
 
 | Name | Source | Version |
 | ---- | ------ | ------- |
-| <a name="module_cloudwatch_oam_sink"></a> [cloudwatch\_oam\_sink](#module\_cloudwatch\_oam\_sink) | tedilabs/cloudwatch/aws//modules/oam-sink | ~> 0.4.0 |
+| <a name="module_cloudwatch_oam_sink"></a> [cloudwatch\_oam\_sink](#module\_cloudwatch\_oam\_sink) | tedilabs/cloudwatch/aws//modules/oam-sink | ~> 0.5.0 |
 | <a name="module_resource_group"></a> [resource\_group](#module\_resource\_group) | tedilabs/misc/aws//modules/resource-group | ~> 0.13.0 |
 
 ## Resources
@@ -93,7 +93,7 @@ This module creates following resources.
 
 | Name | Description |
 | ---- | ----------- |
-| <a name="output_cloudwdatch"></a> [cloudwdatch](#output\_cloudwdatch) | The region-level configurations of CloudWatch service.<br/>    `oam_sink` - A configuration of CloudWatch OAM(Observability Access Manager) sink. Returns `null` if no sink is configured. |
+| <a name="output_cloudwatch"></a> [cloudwatch](#output\_cloudwatch) | The region-level configurations of CloudWatch service.<br/>    `oam_sink` - A configuration of CloudWatch OAM(Observability Access Manager) sink. Returns `null` if no sink is configured. |
 | <a name="output_code"></a> [code](#output\_code) | The short code of the current region. |
 | <a name="output_description"></a> [description](#output\_description) | The description of the current region in this format: `Location (Region name)` |
 | <a name="output_ebs"></a> [ebs](#output\_ebs) | The region-level configurations of EBS service.<br/>    `default_encryption` - The configurations for EBS Default Encryption. |
