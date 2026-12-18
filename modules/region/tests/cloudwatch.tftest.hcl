@@ -23,7 +23,7 @@ run "no_sink" {
   command = plan
 
   assert {
-    condition     = output.cloudwdatch.oam_sink == null
+    condition     = output.cloudwatch.oam_sink == null
     error_message = "The region must omit the sink by default."
   }
 }
@@ -39,8 +39,8 @@ run "standalone_sink" {
 
   assert {
     condition = (
-      output.cloudwdatch.oam_sink.region == var.region &&
-      output.cloudwdatch.oam_sink.arn == "arn:aws:oam:ap-northeast-2:111122223333:sink/11111111-1111-1111-1111-111111111111"
+      output.cloudwatch.oam_sink.region == var.region &&
+      output.cloudwatch.oam_sink.arn == "arn:aws:oam:ap-northeast-2:111122223333:sink/11111111-1111-1111-1111-111111111111"
     )
     error_message = "A standalone sink must use the selected region and have no policy."
   }
@@ -62,12 +62,12 @@ run "managed_policy" {
   }
 
   assert {
-    condition     = output.cloudwdatch.oam_sink.arn == "arn:aws:oam:ap-northeast-2:111122223333:sink/22222222-2222-2222-2222-222222222222"
+    condition     = output.cloudwatch.oam_sink.arn == "arn:aws:oam:ap-northeast-2:111122223333:sink/22222222-2222-2222-2222-222222222222"
     error_message = "The sink must use the generated policy."
   }
 
   assert {
-    condition     = output.cloudwdatch.oam_sink == module.cloudwatch_oam_sink[0]
+    condition     = output.cloudwatch.oam_sink == module.cloudwatch_oam_sink[0]
     error_message = "The region must return the OAM sink module outputs unchanged."
   }
 }
@@ -93,7 +93,7 @@ run "custom_policy" {
   }
 
   assert {
-    condition     = output.cloudwdatch.oam_sink.arn == "arn:aws:oam:ap-northeast-2:111122223333:sink/22222222-2222-2222-2222-222222222222"
+    condition     = output.cloudwatch.oam_sink.arn == "arn:aws:oam:ap-northeast-2:111122223333:sink/22222222-2222-2222-2222-222222222222"
     error_message = "The sink must use the custom policy."
   }
 }

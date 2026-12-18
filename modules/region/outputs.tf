@@ -23,7 +23,7 @@ output "description" {
   value       = data.aws_region.this.description
 }
 
-output "cloudwdatch" {
+output "cloudwatch" {
   description = <<EOF
   The region-level configurations of CloudWatch service.
     `oam_sink` - A configuration of CloudWatch OAM(Observability Access Manager) sink. Returns `null` if no sink is configured.
