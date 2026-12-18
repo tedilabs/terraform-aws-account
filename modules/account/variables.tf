@@ -185,19 +185,27 @@ variable "ec2_spot_datafeed_subscription" {
   description = <<EOF
   (Optional) The configuration of the Spot Data Feed Subscription. `ec2_spot_datafeed_subscription` as defined below.
     (Optional) `enabled` - Indicate whether to enable Spot Data Feed Subscription to S3 Bucket. Defaults to `false`.
-    (Optional) `s3_bucket` - The configuration of the S3 bucket where AWS deliver the spot data feed. `s3_bucket` as defined below.
-      (Required) `name` - The name of the S3 bucket where AWS deliver the spot data feed.
+    (Optional) `s3_bucket` - The S3 bucket configuration for the spot data feed. Required when `enabled` is `true`. `s3_bucket` as defined below.
+      (Required) `name` - The name of the S3 bucket that receives the spot data feed.
       (Optional) `key_prefix` - The path of directory inside S3 bucket to place spot pricing data.
   EOF
   type = object({
     enabled = optional(bool, false)
     s3_bucket = optional(object({
-      name       = optional(string, "")
+      name       = string
       key_prefix = optional(string, "")
     }))
   })
   default  = {}
   nullable = false
+
+  validation {
+    condition = anytrue([
+      !var.ec2_spot_datafeed_subscription.enabled,
+      try(trimspace(var.ec2_spot_datafeed_subscription.s3_bucket.name), "") != "",
+    ])
+    error_message = "`ec2_spot_datafeed_subscription.s3_bucket.name` is required if `ec2_spot_datafeed_subscription.enabled` is `true`."
+  }
 }
 
 variable "sts_global_endpoint_token_version" {
