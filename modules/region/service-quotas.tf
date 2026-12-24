@@ -22,6 +22,8 @@ locals {
     "iam/managed-policies-per-user"             = "L-4019AD8B"
     "iam/roles-per-account"                     = "L-FE177D64"
     "iam/role-trust-policy-length"              = "L-C07B4B0D"
+    # Lambda
+    "lambda/concurrent-executions-per-region" = "L-B99A9384"
     # Resource Groups
     "resource-groups/resource-groups-per-account" = "L-2BAA18A0"
     # Route53
